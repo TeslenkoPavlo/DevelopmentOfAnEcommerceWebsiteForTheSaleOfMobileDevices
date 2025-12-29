@@ -1,0 +1,2073 @@
+/**
+ * Mobile Store - Custom Styles
+ * Синій дизайн з анімаціями
+ */
+
+/* =====================================================
+   Google Fonts
+   ===================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap');
+
+/* =====================================================
+   CSS Variables
+   ===================================================== */
+:root {
+    /* Основні сині кольори */
+    --primary-color: #2563EB;
+    --primary-light: #3B82F6;
+    --primary-dark: #1D4ED8;
+    --primary-gradient: linear-gradient(135deg, #2563EB 0%, #3B82F6 50%, #60A5FA 100%);
+    --primary-gradient-hover: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%);
+
+    /* Акцентні кольори */
+    --accent-color: #60A5FA;
+    --accent-light: #93C5FD;
+
+    /* Темні кольори */
+    --dark-color: #1E293B;
+    --dark-secondary: #475569;
+    --dark-light: #94A3B8;
+
+    /* Світлі кольори */
+    --light-color: #E0E7FF;
+    --light-bg: #F1F5F9;
+    --white: #FFFFFF;
+
+    /* Інші */
+    --success-color: #10B981;
+    --danger-color: #EF4444;
+    --warning-color: #F59E0B;
+    --info-color: #06B6D4;
+
+    /* Тіні */
+    --shadow-sm: 0 2px 8px rgba(37, 99, 235, 0.1);
+    --shadow-md: 0 4px 20px rgba(37, 99, 235, 0.15);
+    --shadow-lg: 0 8px 40px rgba(37, 99, 235, 0.2);
+    --shadow-card: 0 5px 25px rgba(0, 0, 0, 0.08);
+
+    /* Шрифти */
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+
+    /* Transitions */
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 30px;
+}
+
+/* =====================================================
+   Base Styles
+   ===================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    margin-top: 0 !important;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--dark-color);
+    background-color: var(--light-bg);
+    overflow-x: hidden;
+}
+
+body.admin-bar {
+    padding-top: 0;
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--dark-color);
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+p {
+    margin-bottom: 1rem;
+    color: var(--dark-secondary);
+}
+
+/* =====================================================
+   Animations - Scroll Reveal
+   ===================================================== */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fade-in-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.fade-in-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.fade-in-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.fade-in-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.fade-in {
+    opacity: 0;
+    transition: opacity var(--transition-slow);
+}
+
+.fade-in.visible {
+    opacity: 1;
+}
+
+.scale-in {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.scale-in.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Stagger delays */
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+.delay-6 { transition-delay: 0.6s; }
+
+/* Page Load Animation */
+@keyframes pageLoad {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-loaded {
+    animation: pageLoad 0.6s ease-out forwards;
+}
+
+/* =====================================================
+   Top Bar
+   ===================================================== */
+.bg-dark.text-white.py-2 {
+    background: var(--dark-color) !important;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    margin-top: 0;
+}
+
+/* Fix WordPress admin bar spacing */
+#wpadminbar {
+    position: fixed !important;
+}
+
+/* =====================================================
+   Navigation
+   ===================================================== */
+.navbar {
+    background: var(--white) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-sm);
+    padding: 0.75rem 0;
+    transition: all var(--transition-normal);
+    position: relative;
+    z-index: 1050;
+}
+
+
+.navbar.scrolled {
+    box-shadow: var(--shadow-md);
+    padding: 0.5rem 0;
+}
+
+.navbar-brand {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--primary-color) !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar-brand i {
+    font-size: 1.75rem;
+}
+
+.navbar-brand:hover {
+    color: var(--primary-dark) !important;
+}
+
+.nav-link {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--dark-color) !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+}
+
+.nav-link i {
+    font-size: 1rem;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: var(--primary-gradient);
+    border-radius: 3px;
+    transition: all var(--transition-fast);
+    transform: translateX(-50%);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color) !important;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 60%;
+}
+
+/* =====================================================
+   Buttons
+   ===================================================== */
+.btn {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    padding: 0.625rem 1.5rem;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    border: none;
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.35);
+}
+
+.btn-primary:hover {
+    background: var(--primary-gradient-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.45);
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    background: transparent;
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.btn-light {
+    background: var(--white);
+    color: var(--primary-color);
+    border: none;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-light:hover {
+    background: var(--light-color);
+    color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline-light {
+    border: 2px solid var(--white);
+    color: var(--white);
+    background: transparent;
+}
+
+.btn-outline-light:hover {
+    background: var(--white);
+    color: var(--primary-color);
+}
+
+.btn-lg {
+    padding: 0.875rem 2rem;
+    font-size: 1.1rem;
+    border-radius: var(--radius-md);
+}
+
+.btn-sm {
+    padding: 0.375rem 1rem;
+    font-size: 0.875rem;
+}
+
+/* =====================================================
+   Hero Section
+   ===================================================== */
+.bg-primary {
+    background: var(--primary-gradient) !important;
+}
+
+section.bg-primary {
+    position: relative;
+    overflow: hidden;
+}
+
+section.bg-primary::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+    animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.display-4 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 3rem;
+    letter-spacing: -1px;
+}
+
+.lead {
+    font-size: 1.25rem;
+    font-weight: 400;
+    opacity: 0.95;
+}
+
+/* =====================================================
+   Cards
+   ===================================================== */
+.card {
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+    transition: all var(--transition-normal);
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+/* Phone Card */
+.phone-card {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: cardAppear 0.5s ease forwards;
+}
+
+.phone-card:nth-child(1) { animation-delay: 0.1s; }
+.phone-card:nth-child(2) { animation-delay: 0.15s; }
+.phone-card:nth-child(3) { animation-delay: 0.2s; }
+.phone-card:nth-child(4) { animation-delay: 0.25s; }
+.phone-card:nth-child(5) { animation-delay: 0.3s; }
+.phone-card:nth-child(6) { animation-delay: 0.35s; }
+.phone-card:nth-child(7) { animation-delay: 0.4s; }
+.phone-card:nth-child(8) { animation-delay: 0.45s; }
+
+@keyframes cardAppear {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.phone-card .card {
+    height: 100%;
+}
+
+/* Обгортка для фото телефону - фіксований розмір */
+.phone-card-img-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 220px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #e6eef8 0%, #d4e0f0 100%);
+    border-bottom: 1px solid #e2e8f0;
+    text-decoration: none;
+}
+
+.phone-card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 15px;
+    transition: transform var(--transition-normal);
+}
+
+.phone-card:hover .phone-card-img-wrapper img {
+    transform: scale(1.05);
+}
+
+.phone-card .card-img-top {
+    height: 220px;
+    object-fit: contain;
+    padding: 1.5rem;
+    background: linear-gradient(145deg, #e6eef8 0%, #d4e0f0 100%);
+    border-bottom: 1px solid #e2e8f0;
+    transition: transform var(--transition-normal);
+}
+
+.phone-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.phone-card .card-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+}
+
+.phone-card .price {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--primary-color);
+}
+
+.phone-card .old-price {
+    text-decoration: line-through;
+    color: var(--dark-light);
+    font-size: 0.9rem;
+}
+
+/* Phone Card Buttons */
+.phone-card .d-flex.gap-2 {
+    flex-wrap: nowrap;
+}
+
+.phone-card .btn-outline-primary {
+    white-space: nowrap;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.phone-card .add-to-cart-btn {
+    flex-shrink: 0;
+    padding: 0.5rem 0.75rem;
+}
+
+/* Brand Card */
+.brand-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-normal);
+}
+
+.brand-card:hover {
+    background: var(--primary-gradient);
+    transform: translateY(-5px) scale(1.02);
+}
+
+.brand-card:hover * {
+    color: var(--white) !important;
+}
+
+/* =====================================================
+   Features Section
+   ===================================================== */
+.bg-light {
+    background: var(--light-color) !important;
+}
+
+section.bg-light .display-5,
+section.bg-light i.text-primary {
+    color: var(--primary-color) !important;
+}
+
+/* =====================================================
+   Badges
+   ===================================================== */
+.badge {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    padding: 0.5em 0.85em;
+    border-radius: var(--radius-sm);
+}
+
+.badge.bg-primary,
+.bg-primary.badge {
+    background: var(--primary-gradient) !important;
+}
+
+.badge.bg-danger {
+    background: var(--danger-color) !important;
+}
+
+.badge.bg-success {
+    background: var(--success-color) !important;
+}
+
+/* =====================================================
+   Forms
+   ===================================================== */
+.form-control,
+.form-select {
+    font-family: var(--font-body);
+    border: 2px solid #E8E8E8;
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    transition: all var(--transition-fast);
+    background: var(--white);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.15);
+}
+
+.form-control::placeholder {
+    color: var(--dark-light);
+}
+
+.input-group .btn {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.input-group .form-control {
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+/* =====================================================
+   Sidebar Filters
+   ===================================================== */
+.widget {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    margin-bottom: 1.5rem;
+}
+
+.widget-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--dark-color);
+    position: relative;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.widget-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: var(--primary-gradient);
+    border-radius: 3px;
+}
+
+/* =====================================================
+   Quantity Input Group
+   ===================================================== */
+#productQty {
+    -moz-appearance: textfield;
+    box-shadow: none !important;
+}
+
+#productQty::-webkit-outer-spin-button,
+#productQty::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+#productQty:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+#decreaseQty,
+#increaseQty {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* =====================================================
+   Product Specifications List
+   ===================================================== */
+.list-group-item.d-flex.justify-content-between {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.list-group-item.d-flex.justify-content-between span:first-child {
+    flex-shrink: 0;
+    color: var(--dark-secondary);
+}
+
+.list-group-item.d-flex.justify-content-between strong {
+    text-align: right;
+    word-break: break-word;
+    max-width: 60%;
+}
+
+/* =====================================================
+   Breadcrumbs
+   ===================================================== */
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 1.5rem;
+}
+
+.breadcrumb-item {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+}
+
+.breadcrumb-item a {
+    color: var(--primary-color);
+}
+
+.breadcrumb-item.active {
+    color: var(--dark-secondary);
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    color: var(--dark-light);
+}
+
+/* =====================================================
+   Pagination
+   ===================================================== */
+.page-numbers {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.page-numbers li a,
+.page-numbers li span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--dark-color);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-fast);
+}
+
+.page-numbers li a:hover {
+    background: var(--primary-color);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.page-numbers li span.current {
+    background: var(--primary-gradient);
+    color: var(--white);
+    box-shadow: var(--shadow-md);
+}
+
+/* =====================================================
+   Footer
+   ===================================================== */
+footer.bg-dark {
+    background: var(--dark-color) !important;
+}
+
+footer h6 {
+    font-family: var(--font-heading);
+    color: var(--white);
+}
+
+footer p,
+footer a {
+    color: var(--dark-light);
+}
+
+footer a:hover {
+    color: var(--primary-color);
+}
+
+/* =====================================================
+   Cart
+   ===================================================== */
+.cart-count {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.7rem;
+    min-width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--danger-color) !important;
+}
+
+#cartTable {
+    font-family: var(--font-body);
+}
+
+#cartTable thead {
+    background: var(--light-color);
+}
+
+#cartTable th {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--dark-color);
+    border: none;
+    padding: 1rem;
+}
+
+#cartTable td {
+    padding: 1rem;
+    vertical-align: middle;
+    border-color: #f0f0f0;
+}
+
+/* =====================================================
+   Cart Page Mobile Responsive
+   ===================================================== */
+@media (max-width: 767.98px) {
+    /* Приховуємо заголовок таблиці на мобільних */
+    #cartTable thead {
+        display: none;
+    }
+
+    #cartTable tbody tr {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        border: 1px solid #f0f0f0;
+        border-radius: var(--radius-md);
+        background: var(--white);
+        position: relative;
+    }
+
+    #cartTable td {
+        border: none;
+        padding: 0.5rem;
+    }
+
+    /* Зображення та назва товару */
+    #cartTable td:first-child {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #f0f0f0;
+        margin-bottom: 0.75rem;
+    }
+
+    #cartTable td:first-child img {
+        width: 70px !important;
+        height: 70px !important;
+    }
+
+    /* Ціна */
+    #cartTable td:nth-child(2) {
+        width: 50%;
+        text-align: left;
+    }
+
+    #cartTable td:nth-child(2)::before {
+        content: 'Ціна: ';
+        font-weight: 600;
+        color: var(--dark-secondary);
+    }
+
+    /* Кількість */
+    #cartTable td:nth-child(3) {
+        width: 50%;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    #cartTable td:nth-child(3) .input-group {
+        max-width: 110px !important;
+    }
+
+    /* Сума */
+    #cartTable td:nth-child(4) {
+        width: 70%;
+        text-align: left;
+        font-size: 1.1rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid #f0f0f0;
+        margin-top: 0.5rem;
+    }
+
+    #cartTable td:nth-child(4)::before {
+        content: 'Сума: ';
+        font-weight: 600;
+        color: var(--dark-secondary);
+    }
+
+    /* Кнопка видалення */
+    #cartTable td:last-child {
+        width: 30%;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding-top: 0.75rem;
+        border-top: 1px solid #f0f0f0;
+        margin-top: 0.5rem;
+    }
+
+    /* Кнопки під таблицею */
+    .d-flex.justify-content-between.mt-3 {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .d-flex.justify-content-between.mt-3 .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Підсумок замовлення */
+    .col-lg-4 {
+        margin-top: 1.5rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    #cartTable td:first-child img {
+        width: 60px !important;
+        height: 60px !important;
+    }
+
+    #cartTable td:first-child .fw-bold {
+        font-size: 0.95rem;
+    }
+
+    #cartTable td:nth-child(3) .input-group {
+        max-width: 100px !important;
+    }
+
+    #cartTable td:nth-child(3) .btn {
+        padding: 0.25rem 0.5rem;
+    }
+
+    #cartTable td:nth-child(3) .form-control {
+        padding: 0.25rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* =====================================================
+   Toast Notifications
+   ===================================================== */
+.toast {
+    border: none;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: 1100;
+}
+
+.toast-header {
+    background: var(--primary-gradient);
+    color: var(--white);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+/* =====================================================
+   Back to Top Button
+   ===================================================== */
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--primary-gradient);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-md);
+    z-index: 999;
+}
+
+#backToTop:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* =====================================================
+   Loading State
+   ===================================================== */
+.loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+    border: 3px solid transparent;
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* =====================================================
+   Page Loader
+   ===================================================== */
+.page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.5s, visibility 0.5s;
+}
+
+.page-loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid var(--light-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* =====================================================
+   Alerts
+   ===================================================== */
+.alert {
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+}
+
+.alert-info {
+    background: rgba(116, 185, 255, 0.15);
+    color: #0984e3;
+}
+
+.alert-success {
+    background: rgba(0, 184, 148, 0.15);
+    color: #00b894;
+}
+
+.alert-danger {
+    background: rgba(255, 82, 82, 0.15);
+    color: #ff5252;
+}
+
+/* =====================================================
+   Text Utilities
+   ===================================================== */
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.text-muted {
+    color: var(--dark-secondary) !important;
+}
+
+.fw-bold {
+    font-weight: 700 !important;
+}
+
+.text-truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* =====================================================
+   Dropdown Menu
+   ===================================================== */
+.dropdown-menu {
+    border: none;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    padding: 0.5rem;
+    animation: dropdownFade 0.2s ease;
+    z-index: 1060;
+}
+
+@keyframes dropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-item {
+    font-family: var(--font-body);
+    padding: 0.625rem 1rem;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+}
+
+.dropdown-item:hover {
+    background: var(--light-color);
+    color: var(--primary-color);
+}
+
+/* =====================================================
+   Shadows
+   ===================================================== */
+.shadow-sm {
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.shadow {
+    box-shadow: var(--shadow-md) !important;
+}
+
+.shadow-lg {
+    box-shadow: var(--shadow-lg) !important;
+}
+
+/* =====================================================
+   Statistics Cards
+   ===================================================== */
+.card .display-4 {
+    font-size: 2.5rem;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* =====================================================
+   Values Section
+   ===================================================== */
+.card .rounded-circle.bg-primary {
+    background: var(--primary-gradient) !important;
+    box-shadow: var(--shadow-md);
+}
+
+/* =====================================================
+   Newsletter Section
+   ===================================================== */
+.bg-primary.text-white.rounded {
+    background: var(--primary-gradient) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.bg-primary.text-white.rounded::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 60%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+}
+
+/* =====================================================
+   Responsive Adjustments
+   ===================================================== */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        padding: 1rem 0;
+    }
+
+    .navbar-nav {
+        margin-bottom: 1rem;
+    }
+
+    .d-flex.me-3 {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    .d-flex.me-3 .input-group {
+        width: 100%;
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+
+    .display-5 {
+        font-size: 1.5rem;
+    }
+
+    .phone-card .card-body {
+        padding: 1rem;
+    }
+
+    .cart-item td {
+        padding: 0.5rem;
+    }
+
+    .table-responsive {
+        font-size: 0.9rem;
+    }
+
+    h1, .h1 { font-size: 1.75rem; }
+    h2, .h2 { font-size: 1.5rem; }
+    h3, .h3 { font-size: 1.25rem; }
+}
+
+@media (max-width: 575.98px) {
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .btn-lg {
+        padding: 0.625rem 1.25rem;
+        font-size: 1rem;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    .phone-card .card-img-top {
+        height: 180px;
+    }
+
+    #backToTop {
+        bottom: 20px;
+        right: 20px;
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* =====================================================
+   Object Fit Utilities
+   ===================================================== */
+.object-fit-contain {
+    object-fit: contain;
+}
+
+.object-fit-cover {
+    object-fit: cover;
+}
+
+/* =====================================================
+   Transitions
+   ===================================================== */
+.transition-all {
+    transition: all var(--transition-normal);
+}
+
+/* =====================================================
+   Single Phone Page
+   ===================================================== */
+.single-phone-gallery img {
+    border-radius: var(--radius-md);
+    transition: transform var(--transition-normal);
+}
+
+.single-phone-gallery img:hover {
+    transform: scale(1.02);
+}
+
+.single-phone-info {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+}
+
+.single-phone-price {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-color);
+}
+
+/* =====================================================
+   Checkbox & Radio Custom
+   ===================================================== */
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.15);
+    border-color: var(--primary-color);
+}
+
+/* =====================================================
+   Selection
+   ===================================================== */
+::selection {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+::-moz-selection {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+/* =====================================================
+   Scrollbar
+   ===================================================== */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-light);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* =====================================================
+   Button Ripple Effect
+   ===================================================== */
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(0);
+    animation: ripple 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* =====================================================
+   Enhanced Hover Effects
+   ===================================================== */
+.card {
+    will-change: transform;
+}
+
+.phone-card .card {
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+/* =====================================================
+   Image Hover Zoom
+   ===================================================== */
+.img-hover-zoom {
+    overflow: hidden;
+}
+
+.img-hover-zoom img {
+    transition: transform var(--transition-slow);
+}
+
+.img-hover-zoom:hover img {
+    transform: scale(1.1);
+}
+
+/* =====================================================
+   Link Underline Animation
+   ===================================================== */
+.link-animated {
+    position: relative;
+    display: inline-block;
+}
+
+.link-animated::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-gradient);
+    transition: width var(--transition-normal);
+}
+
+.link-animated:hover::after {
+    width: 100%;
+}
+
+/* =====================================================
+   Pulse Animation for Badges
+   ===================================================== */
+.cart-count {
+    animation: pulse-badge 2s infinite;
+}
+
+@keyframes pulse-badge {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 82, 82, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(255, 82, 82, 0);
+    }
+}
+
+/* =====================================================
+   Icon Bounce on Hover
+   ===================================================== */
+.nav-link:hover i,
+.btn:hover i {
+    animation: iconBounce 0.4s ease;
+}
+
+@keyframes iconBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+/* =====================================================
+   Gradient Text
+   ===================================================== */
+.gradient-text {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* =====================================================
+   Shimmer Loading Effect
+   ===================================================== */
+.shimmer {
+    background: linear-gradient(
+        90deg,
+        var(--light-color) 25%,
+        var(--light-bg) 50%,
+        var(--light-color) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* =====================================================
+   Float Animation
+   ===================================================== */
+.float-animation {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* =====================================================
+   Glow Effect
+   ===================================================== */
+.glow-primary {
+    box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+}
+
+.glow-primary:hover {
+    box-shadow: 0 0 30px rgba(255, 107, 53, 0.5);
+}
+
+/* =====================================================
+   User Profile Dropdown
+   ===================================================== */
+.dropdown-menu.shadow-lg {
+    border: none;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg) !important;
+    padding: 0;
+    min-width: 260px;
+    overflow: hidden;
+    animation: dropdownFadeIn 0.2s ease;
+    z-index: 1060;
+}
+
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-menu .dropdown-item {
+    padding: 0.75rem 1.25rem;
+    font-weight: 500;
+    color: var(--dark-color);
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.dropdown-menu .dropdown-item:hover {
+    background-color: var(--light-bg);
+    color: var(--primary-color);
+    padding-left: 1.5rem;
+}
+
+.dropdown-menu .dropdown-item.text-danger:hover {
+    background-color: #fff5f5;
+    color: var(--danger-color);
+}
+
+.dropdown-menu .dropdown-item i {
+    width: 18px;
+    text-align: center;
+}
+
+.dropdown-menu .dropdown-divider {
+    margin: 0;
+    border-color: var(--light-bg);
+}
+
+/* User avatar in header */
+.navbar .dropdown-toggle img {
+    border: 2px solid var(--primary-light);
+    transition: all var(--transition-fast);
+}
+
+.navbar .dropdown-toggle:hover img {
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+.navbar .dropdown-toggle::after {
+    margin-left: 0.5rem;
+    vertical-align: middle;
+}
+
+/* Auth buttons in header */
+.navbar .btn-outline-primary {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.navbar .btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--white);
+}
+
+.navbar .btn-primary {
+    background: var(--primary-gradient);
+    border: none;
+}
+
+.navbar .btn-primary:hover {
+    background: var(--primary-gradient-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* =====================================================
+   Login/Register Page
+   ===================================================== */
+#authTabs {
+    border-bottom: 2px solid var(--light-bg);
+}
+
+#authTabs .nav-link {
+    border: none;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    font-weight: 600;
+    color: var(--dark-secondary);
+    padding: 1rem 2rem;
+    transition: all var(--transition-fast);
+}
+
+#authTabs .nav-link::after {
+    display: none;
+}
+
+#authTabs .nav-link:hover {
+    color: var(--primary-color);
+    background-color: var(--light-bg);
+}
+
+#authTabs .nav-link.active {
+    color: var(--primary-color);
+    background-color: var(--white);
+    border-bottom: 3px solid var(--primary-color);
+    margin-bottom: -2px;
+}
+
+#authTabsContent .card {
+    border: none;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+}
+
+#authTabsContent .card-body {
+    padding: 2.5rem;
+}
+
+#authTabsContent .card-body h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+/* =====================================================
+   My Account Page
+   ===================================================== */
+.list-group-item a {
+    transition: all var(--transition-fast);
+}
+
+.list-group-item a:hover {
+    padding-left: 0.5rem;
+}
+
+.list-group-item a.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.list-group-item a.text-danger:hover {
+    color: var(--danger-color) !important;
+}
+
+/* Profile card */
+.card.shadow-sm {
+    border: none;
+    border-radius: var(--radius-md);
+}
+
+/* Tab panels in account */
+.card-header.bg-primary {
+    background: var(--primary-gradient) !important;
+    border-radius: var(--radius-md) var(--radius-md) 0 0 !important;
+}
+
+/* Dashboard quick links */
+.card.bg-light {
+    border: none;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+.card.bg-light:hover {
+    background-color: var(--light-color) !important;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+}
+
+.card.bg-light .display-4 {
+    font-size: 3rem;
+}
+
+/* Security zone */
+.card.border-danger .card-header.bg-danger {
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+/* =====================================================
+   Wishlist Button
+   ===================================================== */
+.btn-wishlist {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--white);
+    border: none;
+    box-shadow: var(--shadow-sm);
+    color: var(--dark-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    z-index: 10;
+    cursor: pointer;
+}
+
+.btn-wishlist:hover {
+    background: var(--white);
+    color: var(--danger-color);
+    transform: scale(1.1);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-wishlist.active {
+    background: var(--danger-color);
+    color: var(--white);
+}
+
+.btn-wishlist.active:hover {
+    background: #dc2626;
+    color: var(--white);
+}
+
+.btn-wishlist i {
+    font-size: 1rem;
+    transition: transform var(--transition-fast);
+}
+
+.btn-wishlist:hover i {
+    transform: scale(1.2);
+}
+
+.btn-wishlist.active i {
+    animation: heartBeat 0.3s ease;
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* Wishlist Button on Single Product Page */
+.btn-wishlist-single {
+    height: 48px;
+    padding: 0 1.25rem;
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    border: 2px solid var(--danger-color);
+    color: var(--danger-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    font-weight: 600;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.btn-wishlist-single:hover {
+    background: var(--danger-color);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-wishlist-single.active {
+    background: var(--danger-color);
+    color: var(--white);
+    border-color: var(--danger-color);
+}
+
+.btn-wishlist-single.active:hover {
+    background: #dc2626;
+    border-color: #dc2626;
+}
+
+.btn-wishlist-single i {
+    font-size: 1.25rem;
+    transition: transform var(--transition-fast);
+}
+
+.btn-wishlist-single:hover i {
+    transform: scale(1.1);
+}
+
+.btn-wishlist-single.active i {
+    animation: heartBeat 0.3s ease;
+}
+
+/* Responsive - на мобільних тільки іконка */
+@media (max-width: 767.98px) {
+    .btn-wishlist-single {
+        padding: 0 0.75rem;
+        min-width: 48px;
+    }
+}
+
+/* =====================================================
+   Login Required Buttons
+   ===================================================== */
+.btn-login-required {
+    opacity: 0.85;
+    transition: all 0.3s ease;
+}
+
+.btn-login-required:hover {
+    opacity: 1;
+    transform: scale(1.02);
+}
+
+/* Кнопка wishlist для незалогінених */
+a.btn-wishlist.btn-login-required {
+    text-decoration: none;
+}
+
+a.btn-wishlist.btn-login-required:hover {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+a.btn-wishlist.btn-login-required:hover i {
+    color: var(--danger-color);
+}
+
+/* =====================================================
+   Custom Modal Window - Remove from Cart
+   ===================================================== */
+.custom-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99999;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.custom-modal-overlay.show {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 35vh;
+    animation: modalOverlayFadeIn 0.2s ease;
+}
+
+@keyframes modalOverlayFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.custom-modal {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    max-width: 400px;
+    width: 90%;
+    padding: 2rem;
+    text-align: center;
+    animation: modalSlideIn 0.3s ease;
+    position: relative;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.custom-modal-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.custom-modal-icon i {
+    font-size: 2rem;
+    color: var(--danger-color);
+}
+
+.custom-modal-icon-warning {
+    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+}
+
+.custom-modal-icon-warning i {
+    color: var(--warning-color);
+}
+
+.custom-modal-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark-color);
+    margin-bottom: 0.75rem;
+}
+
+.custom-modal-text {
+    color: var(--dark-secondary);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.custom-modal-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.custom-modal-buttons .btn {
+    min-width: 120px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+}
+
+.custom-modal-buttons .btn-cancel {
+    background: var(--light-bg);
+    color: var(--dark-secondary);
+    border: none;
+}
+
+.custom-modal-buttons .btn-cancel:hover {
+    background: var(--light-color);
+    color: var(--dark-color);
+}
+
+.custom-modal-buttons .btn-confirm-delete {
+    background: var(--danger-color);
+    color: var(--white);
+    border: none;
+}
+
+.custom-modal-buttons .btn-confirm-delete:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+    .custom-modal {
+        padding: 1.5rem;
+        width: 95%;
+    }
+
+    .custom-modal-overlay.show {
+        padding-top: 20vh;
+    }
+
+    .custom-modal-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .custom-modal-icon i {
+        font-size: 1.5rem;
+    }
+
+    .custom-modal-title {
+        font-size: 1.25rem;
+    }
+
+    .custom-modal-text {
+        font-size: 0.9rem;
+    }
+
+    .custom-modal-buttons {
+        flex-direction: column-reverse;
+    }
+
+    .custom-modal-buttons .btn {
+        width: 100%;
+    }
+}
+
+/* =====================================================
+   Modal Windows - Mobile Optimization
+   ===================================================== */
+@media (max-width: 576px) {
+    /* Bootstrap модальні вікна */
+    .modal-dialog {
+        margin: 10px;
+        max-height: calc(100vh - 20px);
+    }
+
+    .modal-dialog-centered {
+        min-height: calc(100% - 20px);
+        align-items: center;
+        margin-top: -30vh;
+    }
+
+    .modal-content {
+        max-height: calc(100vh - 40px);
+    }
+
+    .modal-body {
+        max-height: calc(100vh - 200px);
+        overflow-y: auto;
+    }
+
+    /* Покращення для всіх модальних вікон */
+    .modal.show .modal-dialog {
+        transform: none;
+    }
+}
+
+/* Плавна анімація для модальних вікон */
+.modal.fade .modal-dialog {
+    transition: transform 0.2s ease-out;
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+/* Видалення затемнення backdrop для модальних вікон */
+.modal-backdrop {
+    display: none !important;
+}
+
+.modal {
+    background-color: transparent !important;
+}
+

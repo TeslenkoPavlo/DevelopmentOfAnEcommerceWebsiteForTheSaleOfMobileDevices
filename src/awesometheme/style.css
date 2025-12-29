@@ -1,0 +1,43 @@
+/*
+    Theme Name: Awesome Theme
+    Theme URI: http://myshop.local/awesometheme
+    Author: Pavlo Teslenko
+    Author URI: http://myshop.local
+    Description: Mobile Store Theme - сучасна тема для інтернет-магазину мобільних телефонів з адаптивним дизайном на Bootstrap 5
+    Version: 1.0.0
+    License: GNU General Public License v2 or later
+    License URI: http://www.gnu.org/licenses/gpl-2.0.html
+    Tags: e-commerce, responsive, custom-menu, featured-images, bootstrap, mobile-store
+    Text Domain: awesometheme
+*/
+
+/*
+ * Основні стилі теми знаходяться в:
+ * /assets/css/custom.css
+ *
+ * Структура теми:
+ * ├── assets/
+ * │   ├── css/custom.css     - Кастомні стилі
+ * │   └── js/main.js         - JavaScript функціонал
+ * ├── inc/
+ * │   ├── theme-setup.php    - Налаштування теми
+ * │   ├── cpt-phones.php     - Custom Post Type для телефонів
+ * │   ├── cart-functions.php - Функції кошика
+ * │   ├── nav-menus.php      - Навігаційні меню
+ * │   └── admin-customizations.php - Кастомізація адмінки
+ * ├── template-parts/
+ * │   ├── phone-card.php     - Шаблон картки товару
+ * │   ├── cart-item.php      - Шаблон товару в кошику
+ * │   └── phone-filters.php  - Фільтри каталогу
+ * └── Шаблони сторінок:
+ *     - index.php            - Головна
+ *     - archive-phone.php    - Каталог (категорії)
+ *     - single-phone.php     - Сторінка товару
+ *     - page-cart.php        - Кошик
+ *     - page-checkout.php    - Оформлення замовлення
+ *     - page-login.php       - Вхід/Реєстрація
+ *     - page-about.php       - Про нас
+ *     - page-contacts.php    - Контакти
+ *     - page-delivery.php    - Доставка та оплата
+ *     - page-privacy.php     - Політика конфіденційності
+ */
